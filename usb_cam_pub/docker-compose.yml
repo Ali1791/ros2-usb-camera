@@ -1,0 +1,20 @@
+services:
+  usb_camera:
+    image: usb-camera:latest
+    build: .
+    container_name: usb_camera
+    network_mode: host
+    devices:
+      - "/dev/video2:/dev/video0"
+    environment:
+      DISPLAY: "${DISPLAY}"
+      XAUTHORITY: /tmp/.Xauthority
+      QT_X11_NO_MITSHM: "1"
+      QT_QPA_PLATFORM: xcb
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XAUTHORITY}:/tmp/.Xauthority:ro
+    stdin_open: true
+    tty: true
+    restart: "no"
